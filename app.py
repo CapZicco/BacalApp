@@ -1,25 +1,22 @@
 import streamlit as st
 
-# Configurazione base
-st.set_page_config(page_title="BacalApp", page_icon="🐟")
+# Titolo semplice senza HTML
+st.title("BACALAPP 🐟")
+st.write("Locanda Veneta - Calcolo Resa")
 
-# Estetica semplificata per evitare errori di versione
-st.markdown("<h1 style='text-align: center; color: #800020;'>BACALAPP 🐟</h1>", unsafe_content_html=True)
-st.markdown("<p style='text-align: center;'>Locanda Veneta - Calcolo Resa</p>", unsafe_content_html=True)
+# Spazio tra gli elementi
+st.divider()
 
-st.write("---")
+# Input numerico (molto semplice)
+peso_secco = st.number_input("Inserisci kg stoccafisso secco:", min_value=0.0, step=0.1)
 
-# Input dei dati
-peso_secco = st.number_input("Inserisci kg stoccafisso secco:", min_value=0.0, step=0.1, format="%.2f")
-
-# Pulsante di calcolo
+# Logica di calcolo
 if st.button("CALCOLA PRODUZIONE"):
     if peso_secco > 0:
         resa = peso_secco * 2.8
-        st.success(f"### Resa stimata: {resa:.2f} kg")
-        st.info(f"Consiglio: Per {resa:.1f} kg di prodotto, prepara i contenitori.")
+        st.subheader(f"Resa stimata: {resa:.2f} kg")
     else:
-        st.warning("Inserisci un peso valido!")
+        st.error("Inserisci un numero superiore a zero.")
 
-st.write("---")
-st.caption("Strumento per i Confratelli della Locanda Veneta")
+st.divider()
+st.caption("Strumento riservato ai Confratelli")
